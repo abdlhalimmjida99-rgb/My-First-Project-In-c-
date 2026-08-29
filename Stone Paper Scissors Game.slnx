@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Project 1- Requirements.vcxproj" Id="d577e067-088f-4b54-892f-7b7c26a8c2e3" />
+  <Project Path="Stone Paper Scissors Game.vcxproj" />
 </Solution>
