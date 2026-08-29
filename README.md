@@ -1,43 +1,54 @@
-# 🪨📄✂️ Stone Paper Scissors Game
+# 🪨📄✂️ C++ Stone Paper Scissors Game
 
-![C++](https://img.shields.io/badge/Language-C%2B%2B17-blue.svg)
+![C++](https://img.shields.io/badge/Language-C%2B%2B-blue.svg)
+![Console Application](https://img.shields.io/badge/Type-Console%20App-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-A modular, console-based implementation of the classic **Stone-Paper-Scissors** game built in **C++**. Play against an AI computer across multiple rounds with full match statistics.
+A clean, interactive console-based **Stone-Paper-Scissors** game built in C++. The game allows users to play a customizable number of rounds against a randomized computer AI, featuring dynamic screen colors, sound effects, and full game statistics.
 
 ---
 
 ## ⚡ Features
 
-*   **🎮 Multi-Round Gameplay:** Choose how many rounds you want to play per match.
-*   **🤖 Smart AI Computer:** Random choice generation (`Stone`, `Paper`, or `Scissors`).
-*   **📊 Game Summary & Results:** Real-time round outcome display, final score tracking, and winner announcements.
-*   **🎨 Color-Coded Screen Outcomes:** Terminal screen color changes dynamically based on round victory, loss, or tie.
+*   **🎮 Multi-Round Matches:** User-defined total number of rounds per session using input validation.
+*   **🤖 Smart Randomization:** Computer choices generated using dynamic pseudo-random number seeds (`srand(time(NULL))`).
+*   **🎨 Dynamic Terminal Colors:**
+    *   🟩 **Green (`system("color 2F")`):** User Victory
+    *   🟥 **Red (`system("color 4F")`):** Computer Victory (with audio bell alert `\a`)
+    *   🟨 **Yellow (`system("color 6F")`):** Tie / Draw Game
+*   **📊 End-Game Summary:** Clear score report showing total rounds, wins, losses, draws, and the overall game winner.
+*   **🔄 Play Again Loop:** Seamless restart system without having to rerun the application.
 
 ---
 
-## 🕹️ Rules of the Game
+## 🕹️ Game Controls & Logic
 
-*   **Stone** beats **Scissors**
-*   **Paper** beats **Stone**
-*   **Scissors** beats **Paper**
-
----
-
-## 🛠️ Concepts Applied
-
-*   Standard C++ Control Structures (`enum`, `struct`, loops, switch-case).
-*   Random Number Generation (`rand()` & `srand()`).
-*   Functional Decomposition (clean, reusable functions).
+| Input | Choice | Beats |
+| :---: | :---: | :---: |
+| **`1`** | **Stone** | Scissors |
+| **`2`** | **Paper** | Stone |
+| **`3`** | **Scissors** | Paper |
 
 ---
 
-## 🚀 Getting Started
+## 📂 Code Structure & Key Functions
+
+*   `ReadPositiveNumber()`: Validates that round inputs are strictly positive integers.
+*   `RandomNumber()`: Generates random computer choices between 1 and 3.
+*   `GetComputerChoise()`: Evaluates the round winner based on user and computer choices.
+*   `ChangeNumToWord()`: Converts numeric choices (`1`, `2`, `3`) into human-readable text (`Stone`, `Paper`, `Scissors`).
+*   `PlayStonePaperScissor()`: Handles round execution, score tracking, dynamic colors, and end-game summary.
+*   `StartPlayer()`: Controls the continuous game loop (Play Again `y/n`).
+
+---
+
+## 🚀 How to Run
 
 ### Prerequisites
-*   Any C++ Compiler (GCC, Clang, or MSVC) or Visual Studio.
+*   Windows OS (for `system("color")` and `system("cls")` visual effects).
+*   Any standard C++ compiler (GCC, MSVC, Clang).
 
-### Build & Run
+### Execution Steps
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)[your-username]/stone-paper-scissors.git
+   git clone [https://github.com/](https://github.com/)[your-username]/stone-paper-scissors-cpp.git
